@@ -1,0 +1,21 @@
+{
+  "name": "businessflow/erp",
+  "description": "Multi-tenant PHP ERP platform",
+  "license": "proprietary",
+  "type": "project",
+  "require": {
+    "php": ">=8.3",
+    "ext-pdo": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "picqer/php-barcode-generator": "^3.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  }
+}

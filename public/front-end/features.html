@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Features &amp; Modules — antiza</title>
+  <meta name="description" content="Explore all 11 connected ERP modules: Orders, Products, Inventory, Customers, Couriers, Finance, Suppliers, Reports, Team, Invoices, and Mobile.">
+  <meta name="theme-color" content="#060913">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="ld"><div class="lg"></div></div>
+  <div id="pg"></div>
+  <div class="cg" id="cg"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="orb"></div>
+      <div class="grid-bg"></div>
+      <div class="w hc">
+        <div class="crumb rv"><a href="index.html">Home</a> <span>/</span> <span>Features</span></div>
+        <span class="pill rv"><span class="dot"></span> 11 CONNECTED MODULES</span>
+        <h1 data-words>Every Part of Your Operation.<br><span class="gt">Deeply Connected.</span></h1>
+        <p class="lead rv" style="--d:.35s">Filter by operational area or jump directly to any module below to inspect live interactive previews of how your team works inside the workspace.</p>
+        <div class="cta rv" style="--d:.45s">
+          <a class="btn p" href="pricing.html" data-mag>See Plans &amp; Limits →</a>
+          <a class="btn" href="contact.html" data-mag>Book a Live Demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER + MODULE DEEP DIVES -->
+    <section class="alt">
+      <div class="w">
+        <div class="filter-bar rv" id="mod-filters">
+          <button class="chip act" data-cat="all">All 11 Modules</button>
+          <button class="chip" data-cat="operations">Operations &amp; Logistics</button>
+          <button class="chip" data-cat="catalog">Catalog &amp; Supply</button>
+          <button class="chip" data-cat="finance">Finance &amp; Documents</button>
+          <button class="chip" data-cat="growth">Customers &amp; Reports</button>
+          <button class="chip" data-cat="team">Team &amp; Mobility</button>
+        </div>
+
+        <div id="modules-list" style="display:grid;gap:28px"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="fin">
+      <div class="orb"></div>
+      <div class="w">
+        <h2 class="rv">Ready to Replace <span class="gt">Disconnected Tools?</span></h2>
+        <p class="rv">Bring all 11 modules together in one fast, unified workspace built for online businesses.</p>
+        <div class="cta rv">
+          <a class="btn p" href="pricing.html" data-mag>Choose Your Plan</a>
+          <a class="btn" href="integrations.html" data-mag>Explore Integrations</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+      const F = window.ERP_FEATURES;
+      const ic = window.ERP_ic;
+
+      const list = $("#modules-list");
+      function renderModules(cat) {
+        const items = cat === "all" ? F : F.filter(f => f.cat === cat);
+        list.innerHTML = items.map((f, idx) => `
+          <article class="pn gb rv in" id="${f.id}" data-spot style="margin-top:0">
+            <div>
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                <div class="ic-box">${ic(f.id)}</div>
+                <div>
+                  <div class="ey">MODULE ${String(F.indexOf(f) + 1).padStart(2, "0")} · ${f.name}</div>
+                </div>
+              </div>
+              <h3>${f.headline}</h3>
+              <p>${f.desc}</p>
+              <ul class="bl">${f.bullets.map(b => `<li>${ic("ok")}<span>${b}</span></li>`).join("")}</ul>
+            </div>
+            <div class="mk">
+              ${f.render()}
+              <small class="nt">Interactive preview · sample data</small>
+            </div>
+          </article>
+        `).join("");
+        window.ERP_syncBrand();
+      }
+
+      renderModules("all");
+
+      $("#mod-filters").onclick = e => {
+        const btn = e.target.closest("button[data-cat]");
+        if (!btn) return;
+        $$("#mod-filters .chip").forEach(c => c.classList.remove("act"));
+        btn.classList.add("act");
+        renderModules(btn.dataset.cat);
+      };
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+

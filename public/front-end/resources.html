@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Resources &amp; FAQ — antiza</title>
+  <meta name="description" content="Help Center, onboarding guides, operational playbooks, and frequently asked questions for online businesses.">
+  <meta name="theme-color" content="#060913">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="ld"><div class="lg"></div></div>
+  <div id="pg"></div>
+  <div class="cg" id="cg"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="orb"></div>
+      <div class="grid-bg"></div>
+      <div class="w hc">
+        <div class="crumb rv"><a href="index.html">Home</a> <span>/</span> <span>Resources</span></div>
+        <span class="pill rv"><span class="dot"></span> HELP CENTER &amp; GUIDES</span>
+        <h1 data-words>Everything You Need to<br><span class="gt">Launch &amp; Scale Smoothly.</span></h1>
+        <p class="lead rv" style="--d:.35s">Explore onboarding playbooks, workspace setup checklists, and answers to the most common questions.</p>
+      </div>
+    </section>
+
+    <!-- ONBOARDING GUIDES -->
+    <section class="alt">
+      <div class="w">
+        <div class="hd">
+          <span class="pill">QUICKSTART GUIDES</span>
+          <h2 class="rv">Workspace <span class="gt">Playbooks.</span></h2>
+        </div>
+        <div class="g3-cards rv">
+          <div class="gb card-p" data-spot>
+            <span class="ey">GUIDE 01</span>
+            <h3 style="font-size:20px">Workspace &amp; Catalog Setup</h3>
+            <p>Organize brands, categories, product variations (sizes &amp; colors), and initial warehouse stock levels in minutes.</p>
+            <a class="btn sm" href="features.html#prod" style="margin-top:auto">View Product Module →</a>
+          </div>
+          <div class="gb card-p" data-spot>
+            <span class="ey">GUIDE 02</span>
+            <h3 style="font-size:20px">Courier &amp; Dispatch Workflow</h3>
+            <p>Connect supported courier accounts, generate branded invoices, and dispatch parcels directly from confirmed orders.</p>
+            <a class="btn sm" href="integrations.html" style="margin-top:auto">View Courier Setup →</a>
+          </div>
+          <div class="gb card-p" data-spot>
+            <span class="ey">GUIDE 03</span>
+            <h3 style="font-size:20px">Team Roles &amp; Permissions</h3>
+            <p>Invite sales, warehouse, and finance team members with granular page-level access controls.</p>
+            <a class="btn sm" href="features.html#team" style="margin-top:auto">View Team Module →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCHABLE & CATEGORIZED FAQ -->
+    <section id="faq">
+      <div class="w">
+        <div class="hd">
+          <span class="pill">FAQ</span>
+          <h2 class="rv">Questions, <span class="gt">answered.</span></h2>
+        </div>
+
+        <div style="max-width:840px;margin:0 auto 24px">
+          <input id="faq-search" class="inp" type="search" placeholder="Search questions (e.g. courier, stock, staff, invoice, upgrade)...">
+        </div>
+
+        <div class="filter-bar" id="faq-cats">
+          <button class="chip act" data-cat="All">All</button>
+          <button class="chip" data-cat="General">General</button>
+          <button class="chip" data-cat="Operations">Operations</button>
+          <button class="chip" data-cat="Finance">Finance</button>
+          <button class="chip" data-cat="Team & Plans">Team &amp; Plans</button>
+        </div>
+
+        <div class="fq-list" id="fq"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="fin alt">
+      <div class="orb"></div>
+      <div class="w">
+        <h2 class="rv">Still Have <span class="gt">Questions?</span></h2>
+        <p class="rv">Our support and onboarding team is ready to walk you through your specific workflow.</p>
+        <div class="cta rv">
+          <a class="btn p" href="contact.html" data-mag>Contact Support</a>
+          <a class="btn" href="pricing.html" data-mag>View Plans</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+      const FAQS = window.ERP_FAQS;
+      let activeCat = "All";
+      let query = "";
+
+      function renderFAQ() {
+        const list = FAQS.filter(item => {
+          const catMatch = activeCat === "All" || item.cat === activeCat;
+          const qMatch = !query || item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query);
+          return catMatch && qMatch;
+        });
+
+        $("#fq").innerHTML = list.length
+          ? list.map((item, i) => `
+              <div class="fq">
+                <button aria-expanded="false" aria-controls="a${i}">
+                  <span>${item.q}</span><b>+</b>
+                </button>
+                <div class="a" id="a${i}"><div><p>${item.a}</p></div></div>
+              </div>`).join("")
+          : `<p style="text-align:center;color:var(--mu);padding:30px">No matching questions found. <a href="contact.html" style="color:var(--c)">Ask our team directly →</a></p>`;
+      }
+
+      $("#fq").onclick = e => {
+        const b = e.target.closest("button");
+        if (b) {
+          const o = b.parentNode.classList.toggle("o");
+          b.setAttribute("aria-expanded", o);
+        }
+      };
+
+      $("#faq-cats").onclick = e => {
+        const c = e.target.closest("button[data-cat]");
+        if (!c) return;
+        $$("#faq-cats .chip").forEach(x => x.classList.remove("act"));
+        c.classList.add("act");
+        activeCat = c.dataset.cat;
+        renderFAQ();
+      };
+
+      $("#faq-search").addEventListener("input", e => {
+        query = e.target.value.trim().toLowerCase();
+        renderFAQ();
+      });
+
+      renderFAQ();
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+

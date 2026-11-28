@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pricing &amp; Plans — antiza</title>
+  <meta name="description" content="Compare Basic, Starter, Standard, Premium, Gold, and Enterprise ERP plans based on monthly order volume and staff limits.">
+  <meta name="theme-color" content="#060913">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="ld"><div class="lg"></div></div>
+  <div id="pg"></div>
+  <div class="cg" id="cg"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="orb"></div>
+      <div class="grid-bg"></div>
+      <div class="w hc">
+        <div class="crumb rv"><a href="index.html">Home</a> <span>/</span> <span>Pricing</span></div>
+        <span class="pill rv"><span class="dot"></span> TRANSPARENT SCALING</span>
+        <h1 data-words>A Plan for Every<br><span class="gt">Stage of Your Business.</span></h1>
+        <p class="lead rv" style="--d:.35s">Compare the current monthly prices, order capacity, team seats, suppliers, channels, and included features. Plan details stay in sync with the ERP.</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PLAN RECOMMENDER -->
+    <section class="alt" id="recommender" style="padding-bottom:50px">
+      <div class="w">
+        <div class="gb rv" data-spot style="padding:32px;max-width:860px;margin-inline:auto">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+            <div>
+              <span class="ey">INTERACTIVE PLAN FINDER</span>
+              <h3 style="margin-top:4px">Find Your Recommended Plan</h3>
+            </div>
+            <div id="rec-badge" class="bg g" style="font-size:13px;padding:6px 14px">Recommended: Standard</div>
+          </div>
+          <div class="g2">
+            <div>
+              <label class="lbl" for="rng-orders">Monthly Orders: <b id="val-orders" class="gt">1,200</b></label>
+              <input id="rng-orders" class="rng" type="range" min="20" max="10000" step="50" value="1200">
+            </div>
+            <div>
+              <label class="lbl" for="rng-staff">Staff Members: <b id="val-staff" class="gt">3</b></label>
+              <input id="rng-staff" class="rng" type="range" min="0" max="25" step="1" value="3">
+            </div>
+          </div>
+          <p id="rec-note" style="color:var(--mu);font-size:14px;margin-top:16px"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING GRID + COMPARISON TABLE -->
+    <section class="alt" style="padding-top:20px">
+      <div class="w">
+        <div class="pg rv" id="pg2"></div>
+        <div class="cw rv" id="cmp"></div>
+        <p class="pnote">Limits shown are plan-dependent. Contact our team for plan-specific feature availability.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="fin">
+      <div class="orb"></div>
+      <div class="w">
+        <h2 class="rv">Need a Custom <span class="gt">Enterprise Setup?</span></h2>
+        <p class="rv">Talk to our team about unlimited orders, unlimited staff accounts, and onboarding support.</p>
+        <div class="cta rv">
+          <a class="btn p" href="contact.html" data-mag>Talk to Sales</a>
+          <a class="btn" href="resources.html#faq" data-mag>Read Plan FAQs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+      const CFG = window.ERP_CFG;
+      let PL = window.ERP_PLANS;
+      const { tb } = window.ERP_HELPERS;
+      const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+
+      const unlimited = value => value === "Unlimited";
+      const priceText = p => Number(p.price) === 0 ? "Free" : `৳${Number(p.price).toLocaleString("en-BD")} / month`;
+      const od = p => unlimited(p.orders) ? "Unlimited orders" : `Up to ${p.orders} orders per month`;
+      const sd = p => `${p.staff} staff${p.staff === "1" ? " member" : " accounts"}`;
+      const featureNames = { orders: "Orders & fulfillment", products: "Products & product gallery", inventory: "Inventory & warehouses", customers: "Customer records", suppliers: "Suppliers & purchasing", couriers: "Courier dispatch & tracking", sales_channels: "Sales channel management", staff_management: "Staff accounts & roles", finance: "Finance & accounts", reports_analytics: "Reports & analytics", workspace_settings: "Workspace settings & themes" };
+      const render = () => {
+
+      $("#pg2").innerHTML = PL.map((p, i) => `
+        <div class="pr gb ${p.featured ? "ft" : ""}" data-plan="${esc(p.name)}" data-tilt data-spot>
+          ${p.featured ? '<span class="rc">RECOMMENDED</span>' : ""}
+          <h3>${esc(p.name)}</h3>
+          <small style="display:block;margin-top:4px">${esc(p.desc)}</small>
+          <div class="px">${priceText(p)}</div>
+          <small>Monthly subscription</small>
+          <ul>
+            <li>${od(p)}</li>
+            <li>${sd(p)}</li>
+            <li>Suppliers: ${p.suppliers}</li>
+            <li>Sales channels: ${p.channels}</li>
+            ${Object.entries(p.features || {}).filter(([, enabled]) => enabled).map(([key]) => `<li>${featureNames[key] || key}</li>`).join("")}
+          </ul>
+          <a class="btn ${p.featured ? "p" : ""}" href="register?plan=${encodeURIComponent(p.key || p.name.toLowerCase())}">Choose ${esc(p.name)}</a>
+        </div>
+      `).join("");
+
+      $("#pg2").onclick = e => {
+        const c = e.target.closest(".pr");
+        if (c && !e.target.closest("a")) $$(".pr").forEach(x => x.classList.toggle("sel", x === c));
+      };
+
+      $("#cmp").innerHTML = tb(
+        ["Plan", ...PL.map(p => esc(p.name))],
+        [
+          ["Orders per month", ...PL.map(p => p.orders)],
+          ["Monthly price", ...PL.map(priceText)],
+          ["Staff accounts", ...PL.map(p => p.staff)],
+          ["Suppliers", ...PL.map(p => p.suppliers)],
+          ["Sales channels", ...PL.map(p => p.channels)],
+          ...Object.entries(featureNames).map(([key, label]) => [label, ...PL.map(p => p.features?.[key] ? "Included" : "Not included")])
+        ]
+      );
+
+      // Interactive Plan Recommender
+      const rOrd = $("#rng-orders"), rStf = $("#rng-staff");
+      const vOrd = $("#val-orders"), vStf = $("#val-staff");
+      const badge = $("#rec-badge"), note = $("#rec-note");
+      rOrd.max = String(Math.max(10000, ...PL.map(p => p.ordersNum < 999999999 ? p.ordersNum : 10000)));
+      rStf.max = String(Math.max(25, ...PL.map(p => p.staffNum < 999999999 ? p.staffNum : 25)));
+
+      function updateRec() {
+        const o = +rOrd.value;
+        const s = +rStf.value;
+        vOrd.textContent = o >= 10000 ? "10,000+" : o.toLocaleString("en-US");
+        vStf.textContent = s >= 25 ? "25+" : s;
+        const match = PL.find(p => p.ordersNum >= o && p.staffNum >= s) || PL[PL.length - 1];
+        badge.textContent = `Recommended: ${match.name}`;
+        note.textContent = `${match.name} · ${priceText(match)} · ${match.orders === "Unlimited" ? "unlimited" : "up to " + match.orders} monthly orders · ${match.staff} staff accounts.`;
+        $$(".pr").forEach(card => card.classList.toggle("sel", card.dataset.plan === match.name));
+      }
+
+      rOrd.addEventListener("input", updateRec);
+      rStf.addEventListener("input", updateRec);
+      updateRec();
+      };
+      fetch("pricing-data.json", { headers: { Accept: "application/json" } })
+        .then(response => response.ok ? response.json() : Promise.reject(new Error("Pricing unavailable")))
+        .then(data => { if (Array.isArray(data.plans) && data.plans.length) { PL = data.plans; render(); } })
+        .catch(() => render());
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+

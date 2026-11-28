@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Integrations &amp; Ecosystem — antiza</title>
+  <meta name="description" content="Connect your courier accounts, sales channels, financial ledgers, and printable invoice workflows in one ERP workspace.">
+  <meta name="theme-color" content="#060913">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="ld"><div class="lg"></div></div>
+  <div id="pg"></div>
+  <div class="cg" id="cg"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="orb"></div>
+      <div class="grid-bg"></div>
+      <div class="w hc">
+        <div class="crumb rv"><a href="index.html">Home</a> <span>/</span> <span>Integrations</span></div>
+        <span class="pill rv"><span class="dot"></span> CONNECTED ECOSYSTEM</span>
+        <h1 data-words>Connect Your Couriers,<br><span class="gt">Channels &amp; Operations.</span></h1>
+        <p class="lead rv" style="--d:.35s">Dispatch parcels, retrieve courier charges, track sales channels, and print branded documents — all without leaving your workspace.</p>
+      </div>
+    </section>
+
+    <!-- FILTERABLE INTEGRATIONS DIRECTORY -->
+    <section class="alt">
+      <div class="w">
+        <div class="filter-bar rv" id="int-filters">
+          <button class="chip act" data-cat="all">All Connections</button>
+          <button class="chip" data-cat="courier">Courier Services</button>
+          <button class="chip" data-cat="channel">Sales Channels</button>
+          <button class="chip" data-cat="finance">Finance &amp; Suppliers</button>
+          <button class="chip" data-cat="docs">Documents &amp; Print</button>
+        </div>
+
+        <div class="g3-cards" id="int-grid"></div>
+      </div>
+    </section>
+
+    <!-- LIVE COURIER DISPATCH SIMULATOR -->
+    <section>
+      <div class="w two">
+        <div>
+          <span class="pill">COURIER WORKFLOW</span>
+          <h2 class="rv">Dispatch &amp; Track Parcels <span class="gt">In One Click.</span></h2>
+          <p class="rv" style="color:var(--mu);margin-top:16px">Connect supported courier accounts, create parcels directly from orders, retrieve available courier charges, and monitor delivery success rates across regions.</p>
+          <ul class="bl rv">
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Automatic parcel ID &amp; status sync</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Compare courier delivery success rates</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Configurable per plan &amp; courier account</span></li>
+          </ul>
+          <small class="nt rv">Courier availability and automatic information retrieval depend on supported courier services and proper configuration.</small>
+        </div>
+        <div class="gb rv" data-spot style="padding:24px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <b>Live Courier Dispatch Preview</b>
+            <span class="bg g">Connected</span>
+          </div>
+          <div id="cour-sim"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="fin alt">
+      <div class="orb"></div>
+      <div class="w">
+        <h2 class="rv">Need Specific <span class="gt">Channel or Courier Limits?</span></h2>
+        <p class="rv">Talk to our team about supported courier configurations and plan-specific channel limits.</p>
+        <div class="cta rv">
+          <a class="btn p" href="contact.html" data-mag>Contact Sales</a>
+          <a class="btn" href="pricing.html" data-mag>View Plans</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+      const { br } = window.ERP_HELPERS;
+
+      const ITEMS = [
+        { cat: "courier", name: "Courier Account Sync", status: "Configurable", badge: "bl", desc: "Connect supported courier accounts to create and dispatch parcels directly from confirmed orders." },
+        { cat: "courier", name: "Parcel Status Tracking", status: "Built-in", badge: "g", desc: "Follow parcels from dispatch to delivery or return inside the same workspace." },
+        { cat: "courier", name: "Courier Charge Retrieval", status: "Supported", badge: "pu", desc: "Retrieve available courier charges and reconcile delivery costs with your financial ledger." },
+        { cat: "channel", name: "Facebook & Social Orders", status: "Built-in", badge: "g", desc: "Tag orders originating from Facebook, Instagram, or direct messages for channel analytics." },
+        { cat: "channel", name: "Website & Storefront", status: "Plan-dependent", badge: "bl", desc: "Centralize website orders alongside social and phone orders in one queue." },
+        { cat: "channel", name: "Phone & Manual Orders", status: "Built-in", badge: "g", desc: "Log phone orders with full staff attribution and instant stock verification." },
+        { cat: "finance", name: "Supplier & Purchase Sync", status: "Built-in", badge: "g", desc: "Link supplier purchase orders, partial/due payments, and stock-in movements." },
+        { cat: "finance", name: "Accounts & Expense Ledger", status: "Built-in", badge: "g", desc: "Automatically reflect order income, courier fees, and operational expenses." },
+        { cat: "docs", name: "Branded Invoice Printing", status: "Built-in", badge: "g", desc: "Generate printable order invoices and dispatch slips with your business logo." }
+      ];
+
+      const grid = $("#int-grid");
+      function render(cat) {
+        const list = cat === "all" ? ITEMS : ITEMS.filter(x => x.cat === cat);
+        grid.innerHTML = list.map(x => `
+          <div class="gb card-p rv in" data-spot>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="ey">${x.cat.toUpperCase()}</span>
+              <span class="bg ${x.badge}">${x.status}</span>
+            </div>
+            <h3 style="font-size:20px">${x.name}</h3>
+            <p>${x.desc}</p>
+          </div>
+        `).join("");
+      }
+      render("all");
+
+      $("#int-filters").onclick = e => {
+        const b = e.target.closest("button[data-cat]");
+        if (!b) return;
+        $$("#int-filters .chip").forEach(c => c.classList.remove("act"));
+        b.classList.add("act");
+        render(b.dataset.cat);
+      };
+
+      $("#cour-sim").innerHTML = [
+        ["Parcel #P-2031", "In Transit · Courier A", 66],
+        ["Parcel #P-2032", "Delivered · Courier B", 100],
+        ["Parcel #P-2033", "Dispatched · Courier A", 30]
+      ].map(([id, st, v]) => `
+        <div class="pc" style="margin-bottom:10px">
+          <b>${id}</b> <small>· ${st}</small>
+          <div class="br" style="grid-template-columns:1fr 40px"><i><u style="--w:${v}%"></u></i><em>${v}%</em></div>
+        </div>
+      `).join("") + br([["Courier A Success", 92], ["Courier B Success", 86]]);
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+

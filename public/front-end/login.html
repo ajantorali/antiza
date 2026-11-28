@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Workspace Login — antiza</title>
+  <meta name="description" content="Sign in to your ERP workspace to manage orders, inventory, couriers, finances, and your team.">
+  <meta name="theme-color" content="#060913">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="ld"><div class="lg"></div></div>
+  <div id="pg"></div>
+  <div class="cg" id="cg"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:96px">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="orb"></div>
+      <div class="grid-bg"></div>
+      <div class="w two" style="text-align:left;position:relative;z-index:3">
+        <div>
+          <span class="pill rv"><span class="dot"></span> WORKSPACE ACCESS</span>
+          <h1 style="font-size:clamp(34px,4.8vw,58px)" data-words>Welcome Back to<br><span class="gt">Your Workspace.</span></h1>
+          <p class="lead rv" style="margin-inline:0">Sign in to check today’s orders, dispatch parcels, monitor warehouse stock, and review your financial ledger.</p>
+          <div class="g2 rv" style="margin-top:28px;gap:14px">
+            <div class="gb card-p" style="padding:18px" data-spot>
+              <small>Live Order Sync</small>
+              <b>Orders &amp; Channels</b>
+            </div>
+            <div class="gb card-p" style="padding:18px" data-spot>
+              <small>Role-Based Access</small>
+              <b>Owner &amp; Staff Login</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="gb rv" data-spot style="padding:34px">
+          <h3 style="margin-bottom:6px">Sign In</h3>
+          <p style="color:var(--mu);font-size:14px;margin-bottom:24px">Enter your workspace credentials to continue.</p>
+          <form id="login-form">
+            <div class="field">
+              <label class="lbl" for="l-ws">Workspace ID / Email</label>
+              <input class="inp" id="l-ws" type="text" placeholder="owner@yourstore.com" required>
+            </div>
+            <div class="field">
+              <label class="lbl" for="l-pw">Password</label>
+              <input class="inp" id="l-pw" type="password" placeholder="••••••••" required>
+            </div>
+            <button class="btn p" type="submit" style="width:100%" data-mag>Sign In to Workspace →</button>
+          </form>
+          <div id="login-msg" style="display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(57,120,255,0.14);border:1px solid rgba(57,120,255,0.35);font-size:13.5px">
+            Demo preview: Connect this form to your live authentication endpoint, or <a href="contact.html" style="color:var(--c)">request a guided demo</a>.
+          </div>
+          <p style="color:var(--mu);font-size:13px;margin-top:20px;text-align:center">
+            Don’t have a workspace yet? <a href="pricing.html" style="color:var(--c);font-weight:600">View Plans</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("login-msg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+

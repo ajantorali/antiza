@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Contact Sales &amp; Support — antiza</title>
+  <meta name="description" content="Request a demo, ask about plan-specific features, or reach our customer support team.">
+  <meta name="theme-color" content="#060913">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="ld"><div class="lg"></div></div>
+  <div id="pg"></div>
+  <div class="cg" id="cg"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="orb"></div>
+      <div class="grid-bg"></div>
+      <div class="w hc">
+        <div class="crumb rv"><a href="index.html">Home</a> <span>/</span> <span>Contact</span></div>
+        <span class="pill rv"><span class="dot"></span> SALES &amp; SUPPORT</span>
+        <h1 data-words>Let’s Get Your<br><span class="gt">Workspace Running.</span></h1>
+        <p class="lead rv" style="--d:.35s">Request a live product walkthrough, ask about plan-specific limits, or reach our onboarding team.</p>
+      </div>
+    </section>
+
+    <section class="alt" id="support">
+      <div class="w two" style="align-items:start">
+        <div class="gb rv" data-spot style="padding:34px">
+          <h3 style="margin-bottom:6px">Send Us a Message</h3>
+          <p style="color:var(--mu);font-size:14.5px;margin-bottom:24px">Fill out the form below and our team will get back to you shortly.</p>
+
+          <form id="contact-form">
+            <div class="field">
+              <label class="lbl" for="c-name">Full Name</label>
+              <input class="inp" id="c-name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label class="lbl" for="c-biz">Business / Brand Name</label>
+              <input class="inp" id="c-biz" type="text" placeholder="Your online store or company" required>
+            </div>
+            <div class="g2" style="gap:14px">
+              <div class="field">
+                <label class="lbl" for="c-email">Email or Phone</label>
+                <input class="inp" id="c-email" type="text" placeholder="you@business.com" required>
+              </div>
+              <div class="field">
+                <label class="lbl" for="c-plan">Interested Plan</label>
+                <select class="inp" id="c-plan">
+                  <option value="Basic">Basic (50 orders/mo)</option>
+                  <option value="Starter">Starter (500 orders/mo)</option>
+                  <option value="Standard" selected>Standard (1,500 orders/mo)</option>
+                  <option value="Premium">Premium (2,500 orders/mo)</option>
+                  <option value="Gold">Gold (7,000 orders/mo)</option>
+                  <option value="Enterprise">Enterprise (Unlimited)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="c-msg">How can we help?</label>
+              <textarea class="inp" id="c-msg" rows="4" placeholder="Tell us about your order volume, courier needs, or questions..."></textarea>
+            </div>
+            <button class="btn p" type="submit" style="width:100%" data-mag>Request Demo / Contact Sales →</button>
+          </form>
+
+          <div id="form-success" style="display:none;text-align:center;padding:28px 10px">
+            <div class="ic-box" style="margin:0 auto 14px"><svg class="ic" style="stroke:var(--ok)" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+            <h3>Request Received!</h3>
+            <p style="color:var(--mu);margin-top:8px">Thank you for reaching out. Our team will contact you shortly regarding the <b id="chosen-plan"></b> plan.</p>
+            <button class="btn sm" type="button" id="reset-form" style="margin-top:18px">Send Another Message</button>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:18px">
+          <div class="gb card-p rv" data-spot>
+            <span class="ey">SALES &amp; DEMO</span>
+            <h3 style="font-size:20px">Plan &amp; Feature Consultation</h3>
+            <p>Need help choosing between Starter, Standard, or Gold? We’ll map your monthly order volume, staff roles, and courier setup.</p>
+          </div>
+          <div class="gb card-p rv" data-spot>
+            <span class="ey">ONBOARDING SUPPORT</span>
+            <h3 style="font-size:20px">Guided Workspace Setup</h3>
+            <p>Get help importing your product catalog, configuring variations, and setting up branded invoice templates.</p>
+          </div>
+          <div class="gb card-p rv" data-spot>
+            <span class="ey">SELF-SERVICE</span>
+            <h3 style="font-size:20px">Quick Answers</h3>
+            <p>Browse our categorized FAQ and workspace playbooks anytime.</p>
+            <div><a class="btn sm" href="resources.html#faq">Visit Help Center →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const $ = s => document.querySelector(s);
+      const params = new URLSearchParams(location.search);
+      const planParam = params.get("plan");
+      if (planParam && $("#c-plan")) {
+        const opt = [...$("#c-plan").options].find(o => o.value.toLowerCase() === planParam.toLowerCase());
+        if (opt) opt.selected = true;
+      }
+
+      const form = $("#contact-form");
+      const ok = $("#form-success");
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        $("#chosen-plan").textContent = $("#c-plan").value;
+        form.style.display = "none";
+        ok.style.display = "block";
+      });
+      $("#reset-form").onclick = () => {
+        form.reset();
+        ok.style.display = "none";
+        form.style.display = "block";
+      };
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
